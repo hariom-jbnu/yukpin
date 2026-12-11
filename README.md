@@ -2,27 +2,29 @@
 
 # ⚡ YukPin
 
-### Share files, notes and links with just a PIN.
+### Encrypted file sharing that ends with a single PIN.
 
-End-to-end encrypted · No account · No app · No cable
+**PIN 하나로 끝나는 암호화 파일 전송**
 
-<br>
-
-[![Encryption](https://img.shields.io/badge/Encryption-End--to--End-FF9500?style=for-the-badge&logo=letsencrypt&logoColor=white)](#-security)
-[![Account](https://img.shields.io/badge/Account-Not_Required-1F2A44?style=for-the-badge)](#-faq)
-[![Platform](https://img.shields.io/badge/Platform-Any_Browser-1F2A44?style=for-the-badge&logo=googlechrome&logoColor=white)](#-features)
-[![Shares](https://img.shields.io/badge/Shares-Auto--Expire-FF9500?style=for-the-badge)](#-security)
+Encrypted in your browser · Deleted after download · Free · No sign-up · No app
 
 <br>
 
-**[🌐 Website](https://yukpin.kr)** &nbsp;•&nbsp;
-**[📖 How it works](#-how-it-works)** &nbsp;•&nbsp;
-**[🔒 Security](#-security)** &nbsp;•&nbsp;
-**[❓ FAQ](#-faq)**
+[![Website](https://img.shields.io/badge/Website-yukpin.kr-FF9500?style=for-the-badge&logo=googlechrome&logoColor=white)](https://yukpin.kr)
+[![Encryption](https://img.shields.io/badge/Encryption-End--to--End-1F2A44?style=for-the-badge&logo=letsencrypt&logoColor=white)](#-security)
+[![Price](https://img.shields.io/badge/Price-Free-1F2A44?style=for-the-badge)](#-faq)
+[![Language](https://img.shields.io/badge/Language-한국어_|_English-FF9500?style=for-the-badge)](https://yukpin.kr)
 
 <br>
 
-<img src="docs/yukpin-how-it-works.gif" alt="Animated overview of how YukPin works" width="860">
+**[🌐 Try YukPin](https://yukpin.kr)** &nbsp;•&nbsp;
+**[📥 Receive a file](https://yukpin.kr/receive)** &nbsp;•&nbsp;
+**[📖 Guide](https://yukpin.kr/guide)** &nbsp;•&nbsp;
+**[❓ FAQ](https://yukpin.kr/faq)**
+
+<br>
+
+<img src="docs/yukpin-how-it-works.gif" alt="Animated overview: files are encrypted in the sender's browser, uploaded, shared with a PIN, then downloaded and decrypted in the receiver's browser" width="860">
 
 </div>
 
@@ -45,13 +47,15 @@ End-to-end encrypted · No account · No app · No cable
 
 ## 🧭 Overview
 
-**YukPin** is the fastest way to move something from one device to another.
+**YukPin** moves a file or note from one device to another in three steps:
 
-1. Upload a file, note or link.
-2. Get a short **PIN**.
-3. Enter the PIN on any other device to download it.
+1. **Upload** a file or write a note at [yukpin.kr](https://yukpin.kr).
+2. **Share** the 6-character PIN, the link or the QR code.
+3. **Receive** it on any device by entering the PIN.
 
-Everything is **encrypted in your browser before it is uploaded**, and every share **expires automatically**. YukPin stores only locked data it cannot read.
+Everything is **encrypted in your browser before it is uploaded**. The server stores only data it cannot read, and the share is **deleted automatically** once it has been downloaded or has expired.
+
+It's free, needs no account and no app, and works in any browser on a PC, iPhone or Android phone.
 
 ---
 
@@ -93,7 +97,7 @@ Sending one file to one person, or to your own laptop, still takes too many step
 | 3 | **Copy here, use there** | Move notes, snippets and URLs between phone and desktop. |
 | 4 | **Print without the hassle** | Send a file to a printing PC without signing in to email. |
 | 5 | **No extra login** | Get your file without creating another account. |
-| 6 | **No cable? No problem.** | Share across any devices with a browser. |
+| 6 | **No cable? No problem.** | Share between any devices that have a browser. |
 
 ---
 
@@ -106,11 +110,14 @@ Sending one file to one person, or to your own laptop, still takes too many step
 #### 🔒 End-to-end encrypted
 Files are locked on your device and unlocked only on the receiver's device.
 
-#### 🔢 PIN-based sharing
-No long links, no sign-up. Share one short PIN.
+#### 🔢 Share by PIN, link or QR
+A 6-character PIN (letters and numbers, not case-sensitive), or a link or QR code.
 
-#### 📁 Files, notes and links
-Send one file, many files at once, a text note or a URL.
+#### 📁 Files and notes
+Send one file, several files at once, or a text note.
+
+#### 🔑 Optional password
+Add a password on top of the PIN for an extra layer of protection.
 
 #### 🤖 Messenger bot
 Forward a file to the YukPin bot and get a PIN back in the chat.
@@ -118,17 +125,20 @@ Forward a file to the YukPin bot and get a PIN back in the chat.
 </td>
 <td width="50%" valign="top">
 
-#### ⏳ Auto-expiring
-Shares are deleted automatically once they expire.
+#### ⏳ You choose when it expires
+Keep a share for 5 min, 15 min, 1 hour, 6 hours or 24 hours. The default is 15 minutes.
 
-#### 🔁 Reliable transfers
-Large files upload and download reliably, even on unstable connections.
+#### 🔁 You choose how many downloads
+Allow 1, 2, 5 or 10 downloads. The default is 1, so the file is deleted as soon as it's received.
+
+#### 📦 Up to 100 MB
+Large files transfer reliably, even on unstable connections.
 
 #### 🛡️ Abuse protection
 Built-in protection against bots and PIN guessing.
 
-#### 🌐 Works anywhere
-Runs in any modern browser on desktop or mobile, with nothing to install.
+#### 🌐 Any device, two languages
+Works in any modern browser, in Korean and English.
 
 </td>
 </tr>
@@ -168,13 +178,13 @@ flowchart LR
 | Step | What happens |
 |:-:|---|
 | **1** | **Pick** one or more files, or write a note. |
-| **2** | **Lock.** Your browser encrypts everything on your device. |
-| **3** | **Upload.** Only encrypted data is sent to YukPin. |
-| **4** | **Get a PIN** for this share. |
-| **5** | **Share the PIN** in person, by message or by call. |
+| **2** | **Choose** how long to keep it and how many downloads to allow. |
+| **3** | **Lock.** Your browser encrypts everything on your device. |
+| **4** | **Upload.** Only encrypted data is sent to YukPin. |
+| **5** | **Share** the PIN, the link or the QR code. |
 | **6** | **Enter the PIN** on the receiving device. |
 | **7** | **Unlock.** The receiver's browser decrypts and saves the files. |
-| **8** | **Gone.** The share expires and is deleted automatically. |
+| **8** | **Gone.** The share is deleted once the download limit or the time limit is reached. |
 
 <details>
 <summary><b>📤 Sending flow</b></summary>
@@ -191,7 +201,7 @@ sequenceDiagram
     App->>App: Encrypt files
     App->>Server: Upload encrypted data
     Server-->>App: Share created
-    App-->>User: Show PIN
+    App-->>User: Show PIN, link and QR code
 ```
 
 </details>
@@ -220,13 +230,13 @@ sequenceDiagram
 
 ## 🏗️ Architecture
 
-YukPin is built on a simple principle: **the server never handles readable data.**
+YukPin is built on one principle: **the server never handles readable data.**
 
 | Layer | Responsibility |
 |---|---|
 | **Browser app** | User interface, plus all encryption and decryption |
-| **API** | Creates shares, validates requests and manages expiry |
-| **Storage** | Holds encrypted data until the share expires |
+| **API** | Creates shares, validates requests and enforces expiry and download limits |
+| **Storage** | Holds encrypted data until the share is deleted |
 
 Because encryption happens on the user's device, the server stays lightweight and can't see what's being shared.
 
@@ -242,11 +252,13 @@ YukPin is designed so that **we can't see what you share**.
 | 🙈 **Zero-knowledge server** | The server never receives your encryption key or your readable files. |
 | ✅ **Proven algorithms** | Uses standard, well-reviewed encryption built into modern browsers. |
 | 🧩 **Tamper detection** | Changed or damaged data will not decrypt. |
-| ⏳ **Short-lived** | Shares are deleted automatically when they expire. |
+| 🗑️ **Deleted by default** | With the default settings, a share is deleted after one download or 15 minutes. |
 | 🛡️ **Abuse protection** | Requests are checked for bots, and repeated wrong PINs are blocked. |
 
+Read more about the design at **[yukpin.kr/how-it-works](https://yukpin.kr/how-it-works)**.
+
 > [!TIP]
-> For sensitive content, send the PIN over a private channel and only to the person it's meant for.
+> For sensitive content, add a password, keep the download limit at 1, and send the PIN over a private channel.
 
 > [!IMPORTANT]
 > **Found a vulnerability?** Please do not open a public issue. Report it privately; see [`SECURITY.md`](SECURITY.md).
@@ -256,9 +268,9 @@ YukPin is designed so that **we can't see what you share**.
 ## ❓ FAQ
 
 <details>
-<summary><b>Do I need an account?</b></summary>
+<summary><b>Is YukPin free? Do I need an account?</b></summary>
 <br>
-No. Upload, get a PIN, share it.
+Yes, it's free, and no. There's no sign-up and nothing to install.
 </details>
 
 <details>
@@ -270,7 +282,13 @@ No. Files are encrypted in your browser before upload, and YukPin stores only en
 <details>
 <summary><b>How long do shares last?</b></summary>
 <br>
-Every share expires automatically and is then deleted.
+You choose 5 minutes, 15 minutes, 1 hour, 6 hours or 24 hours. A share is also deleted as soon as it reaches its download limit (1 by default).
+</details>
+
+<details>
+<summary><b>How big can a file be?</b></summary>
+<br>
+Up to 100 MB per share. Several files are bundled into one share automatically.
 </details>
 
 <details>
@@ -280,22 +298,18 @@ Yes. That's one of the main use cases: get your file onto a printing or library 
 </details>
 
 <details>
-<summary><b>What if my connection drops?</b></summary>
+<summary><b>Is the PIN case-sensitive?</b></summary>
 <br>
-Transfers are built to cope with interruptions, so large files don't have to start over.
-</details>
-
-<details>
-<summary><b>Can I send more than one file?</b></summary>
-<br>
-Yes. Select several files and the receiver gets all of them with one PIN.
+No. The PIN uses letters and numbers, and upper or lower case both work.
 </details>
 
 <details>
 <summary><b>What if someone guesses my PIN?</b></summary>
 <br>
-Repeated wrong guesses are blocked, and shares expire quickly. For sensitive content, share the PIN privately.
+Repeated wrong guesses are blocked, and shares are short-lived. For sensitive content, add a password and share the PIN privately.
 </details>
+
+More answers at **[yukpin.kr/faq](https://yukpin.kr/faq)**.
 
 ---
 
@@ -325,7 +339,9 @@ Documentation and images © YukPin. All rights reserved unless stated otherwise.
 
 <div align="center">
 
-**⚡ YukPin** — Share files instantly. No apps. No limits.
+**⚡ YukPin** — Encrypted in your browser · Deleted after download
+
+[yukpin.kr](https://yukpin.kr) · [Contact](https://yukpin.kr/contact) · [Privacy](https://yukpin.kr/privacy) · [Terms](https://yukpin.kr/terms)
 
 <sub>If you find YukPin useful, consider giving this repo a ⭐</sub>
 
