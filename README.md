@@ -1,94 +1,157 @@
 <div align="center">
 
-# YukPin
+# ⚡ YukPin
 
-**Share files and notes with just a PIN. End-to-end encrypted.**
+### Share files, notes and links with just a PIN.
 
-No accounts. No links to copy. No cables. Just send the PIN.
+End-to-end encrypted · No account · No app · No cable
 
-[Website](https://yukpin.kr) · [Why YukPin](#why-yukpin) · [How it works](#how-it-works) · [Security](#security) · [FAQ](#faq)
+<br>
+
+[![Encryption](https://img.shields.io/badge/Encryption-End--to--End-FF9500?style=for-the-badge&logo=letsencrypt&logoColor=white)](#-security)
+[![Account](https://img.shields.io/badge/Account-Not_Required-1F2A44?style=for-the-badge)](#-faq)
+[![Platform](https://img.shields.io/badge/Platform-Any_Browser-1F2A44?style=for-the-badge&logo=googlechrome&logoColor=white)](#-features)
+[![Shares](https://img.shields.io/badge/Shares-Auto--Expire-FF9500?style=for-the-badge)](#-security)
+
+<br>
+
+**[🌐 Website](https://yukpin.kr)** &nbsp;•&nbsp;
+**[📖 How it works](#-how-it-works)** &nbsp;•&nbsp;
+**[🔒 Security](#-security)** &nbsp;•&nbsp;
+**[❓ FAQ](#-faq)**
+
+<br>
+
+<img src="docs/yukpin-how-it-works.gif" alt="Animated overview of how YukPin works" width="860">
 
 </div>
 
 ---
 
-<!-- ![How YukPin works](docs/yukpin-how-it-works.gif) -->
+## 📑 Table of Contents
+
+- [Overview](#-overview)
+- [The Problem](#-the-problem)
+- [The Solution](#-the-solution)
+- [Features](#-features)
+- [How It Works](#-how-it-works)
+- [Architecture](#-architecture)
+- [Security](#-security)
+- [FAQ](#-faq)
+- [About This Repository](#-about-this-repository)
+- [License](#-license)
 
 ---
 
-## What is YukPin?
+## 🧭 Overview
 
-YukPin is a simple way to move files, notes and links from one device to another. Upload something and you get a short PIN. Anyone who enters that PIN on YukPin can download it until the share expires.
+**YukPin** is the fastest way to move something from one device to another.
 
-Everything is encrypted **in your browser** before it is uploaded. YukPin stores only locked data it cannot read.
+1. Upload a file, note or link.
+2. Get a short **PIN**.
+3. Enter the PIN on any other device to download it.
+
+Everything is **encrypted in your browser before it is uploaded**, and every share **expires automatically**. YukPin stores only locked data it cannot read.
 
 ---
 
-## Why YukPin?
+## 😩 The Problem
 
-### The problem
+Sending one file to one person, or to your own laptop, still takes too many steps and leaves too much behind.
 
-Sending one file to one person, or to your own laptop, is still harder than it should be.
+<div align="center">
+<img src="docs/the-problem.png" alt="Six everyday file-sharing problems" width="900">
+</div>
 
-<!-- ![Everyday file-sharing problems](docs/the-problem.png) -->
+<br>
 
-| | Problem | What happens today |
-|---|---|---|
-| 1 | **Too many steps** | Find the contact, pick the app, attach, send, then open it on the other side. |
+| # | Pain point | What happens today |
+|:-:|---|---|
+| 1 | **Too many steps** | Find the contact, pick an app, attach, send, then open it on the other side. |
 | 2 | **Who can access your file?** | One wrong tap and the file goes to the wrong person. |
 | 3 | **Files left behind** | Shared files stay in the cloud long after anyone needs them. |
-| 4 | **Links can leak** | "Anyone with the link" means anyone who finds it, too. |
+| 4 | **Links can leak** | "Anyone with the link" also means anyone who *finds* the link. |
 | 5 | **Another login** | Signing in to email or cloud storage on a shared PC just to get one PDF. |
 | 6 | **No cable** | Moving something from phone to laptop shouldn't need a cable. |
 
-### The solution
+---
 
-**Same needs. A simpler way.**
+## 💡 The Solution
 
-<!-- ![How YukPin solves it](docs/the-solution.png) -->
+> **Same needs. A simpler way.**
 
-| | Use case | With YukPin |
-|---|---|---|
+<div align="center">
+<img src="docs/the-solution.png" alt="How YukPin solves everyday file-sharing problems" width="900">
+</div>
+
+<br>
+
+| # | Use case | With YukPin |
+|:-:|---|---|
 | 1 | **One tap. Done.** | Forward a document to the YukPin bot and get a PIN instantly. |
 | 2 | **Share instantly** | Share Wi-Fi details or meeting links with a PIN. |
-| 3 | **Copy here, use there** | Move notes, snippets and URLs between your phone and desktop. |
+| 3 | **Copy here, use there** | Move notes, snippets and URLs between phone and desktop. |
 | 4 | **Print without the hassle** | Send a file to a printing PC without signing in to email. |
 | 5 | **No extra login** | Get your file without creating another account. |
 | 6 | **No cable? No problem.** | Share across any devices with a browser. |
 
 ---
 
-## Features
+## ✨ Features
 
-| | |
-|---|---|
-| 🔒 **End-to-end encrypted** | Files are locked on your device and unlocked only on the receiver's device. |
-| 🔢 **PIN-based sharing** | No long links or sign-up. Share one short PIN. |
-| 📁 **Files, notes and links** | Send a single file, several files at once, a text note or a URL. |
-| 🤖 **Messenger bot** | Forward a file to the YukPin bot and get a PIN back in the chat. |
-| ⏳ **Auto-expiring** | Shares are deleted automatically after they expire. |
-| 🔁 **Reliable transfers** | Large files upload and download reliably, even on unstable connections. |
-| 🛡️ **Abuse protection** | Built-in protection against bots and PIN guessing. |
-| 🌐 **Works in the browser** | Nothing to install, on desktop or mobile. |
+<table>
+<tr>
+<td width="50%" valign="top">
+
+#### 🔒 End-to-end encrypted
+Files are locked on your device and unlocked only on the receiver's device.
+
+#### 🔢 PIN-based sharing
+No long links, no sign-up. Share one short PIN.
+
+#### 📁 Files, notes and links
+Send one file, many files at once, a text note or a URL.
+
+#### 🤖 Messenger bot
+Forward a file to the YukPin bot and get a PIN back in the chat.
+
+</td>
+<td width="50%" valign="top">
+
+#### ⏳ Auto-expiring
+Shares are deleted automatically once they expire.
+
+#### 🔁 Reliable transfers
+Large files upload and download reliably, even on unstable connections.
+
+#### 🛡️ Abuse protection
+Built-in protection against bots and PIN guessing.
+
+#### 🌐 Works anywhere
+Runs in any modern browser on desktop or mobile, with nothing to install.
+
+</td>
+</tr>
+</table>
 
 ---
 
-## How It Works
+## ⚙️ How It Works
 
 ### At a glance
 
 ```mermaid
 flowchart LR
-    subgraph Sender["Sender"]
+    subgraph Sender["📤 Sender"]
         A[Select files] --> B[Encrypt in browser]
         B --> C[Upload]
     end
 
-    subgraph Server["YukPin"]
+    subgraph Server["⚡ YukPin"]
         D[(Encrypted data only)]
     end
 
-    subgraph Receiver["Receiver"]
+    subgraph Receiver["📥 Receiver"]
         E[Enter PIN] --> F[Download]
         F --> G[Decrypt in browser]
         G --> H[Save files]
@@ -96,20 +159,26 @@ flowchart LR
 
     C --> D
     D --> F
+
+    style Server fill:#FFF4E5,stroke:#FF9500
 ```
 
 ### Step by step
 
-1. **Pick your files.** Choose one or more files, or write a note.
-2. **Locked on your device.** Your browser encrypts everything before it leaves your device.
-3. **Upload.** Only the encrypted data is sent to YukPin.
-4. **Get a PIN.** YukPin shows you a PIN for this share.
-5. **Share the PIN.** Send it to the receiver however you like: in person, by message or by call.
-6. **Enter the PIN.** The receiver opens YukPin and enters the PIN.
-7. **Unlocked on their device.** The receiver's browser decrypts the files and saves them.
-8. **Gone.** The share expires and is deleted automatically.
+| Step | What happens |
+|:-:|---|
+| **1** | **Pick** one or more files, or write a note. |
+| **2** | **Lock.** Your browser encrypts everything on your device. |
+| **3** | **Upload.** Only encrypted data is sent to YukPin. |
+| **4** | **Get a PIN** for this share. |
+| **5** | **Share the PIN** in person, by message or by call. |
+| **6** | **Enter the PIN** on the receiving device. |
+| **7** | **Unlock.** The receiver's browser decrypts and saves the files. |
+| **8** | **Gone.** The share expires and is deleted automatically. |
 
-### Sending
+<details>
+<summary><b>📤 Sending flow</b></summary>
+<br>
 
 ```mermaid
 sequenceDiagram
@@ -125,7 +194,11 @@ sequenceDiagram
     App-->>User: Show PIN
 ```
 
-### Receiving
+</details>
+
+<details>
+<summary><b>📥 Receiving flow</b></summary>
+<br>
 
 ```mermaid
 sequenceDiagram
@@ -141,83 +214,119 @@ sequenceDiagram
     App-->>User: Save files
 ```
 
+</details>
+
 ---
 
-## Architecture
+## 🏗️ Architecture
 
-YukPin is made of three parts:
+YukPin is built on a simple principle: **the server never handles readable data.**
 
-| Part | What it does |
+| Layer | Responsibility |
 |---|---|
-| **Browser app** | The interface, plus all encryption and decryption |
-| **API** | Creates shares, checks requests and handles expiry |
+| **Browser app** | User interface, plus all encryption and decryption |
+| **API** | Creates shares, validates requests and manages expiry |
 | **Storage** | Holds encrypted data until the share expires |
 
-The heavy work (encryption and decryption) happens on the user's device, so the server stays simple and never handles readable data.
+Because encryption happens on the user's device, the server stays lightweight and can't see what's being shared.
 
 ---
 
-## Security
+## 🔒 Security
 
 YukPin is designed so that **we can't see what you share**.
 
-- **Encrypted before upload.** Files never leave your device unencrypted.
-- **Zero-knowledge server.** The server never receives your encryption key or your readable files.
-- **Proven algorithms.** Encryption uses standard, well-reviewed algorithms built into modern browsers.
-- **Tamper detection.** Encrypted data that has been changed or damaged will not decrypt.
-- **Short-lived by design.** Shares are deleted automatically when they expire.
-- **Abuse protection.** Requests are checked for bots, and repeated wrong PINs are blocked.
+| | |
+|---|---|
+| 🔐 **Encrypted before upload** | Files never leave your device unencrypted. |
+| 🙈 **Zero-knowledge server** | The server never receives your encryption key or your readable files. |
+| ✅ **Proven algorithms** | Uses standard, well-reviewed encryption built into modern browsers. |
+| 🧩 **Tamper detection** | Changed or damaged data will not decrypt. |
+| ⏳ **Short-lived** | Shares are deleted automatically when they expire. |
+| 🛡️ **Abuse protection** | Requests are checked for bots, and repeated wrong PINs are blocked. |
 
-### Your part
+> [!TIP]
+> For sensitive content, send the PIN over a private channel and only to the person it's meant for.
 
-- Share the PIN only with the person it's meant for.
-- Use a private channel to send the PIN when the content is sensitive.
-
-### Reporting a vulnerability
-
-Please **do not** open a public issue for security problems. Report them privately; see [`SECURITY.md`](SECURITY.md).
+> [!IMPORTANT]
+> **Found a vulnerability?** Please do not open a public issue. Report it privately; see [`SECURITY.md`](SECURITY.md).
 
 ---
 
-## FAQ
+## ❓ FAQ
 
-**Do I need an account?**
+<details>
+<summary><b>Do I need an account?</b></summary>
+<br>
 No. Upload, get a PIN, share it.
+</details>
 
-**Can YukPin see my files?**
+<details>
+<summary><b>Can YukPin see my files?</b></summary>
+<br>
 No. Files are encrypted in your browser before upload, and YukPin stores only encrypted data.
+</details>
 
-**How long do shares last?**
+<details>
+<summary><b>How long do shares last?</b></summary>
+<br>
 Every share expires automatically and is then deleted.
+</details>
 
-**Can I use it on a shared or public PC?**
+<details>
+<summary><b>Can I use it on a shared or public PC?</b></summary>
+<br>
 Yes. That's one of the main use cases: get your file onto a printing or library PC without signing in to anything.
+</details>
 
-**What happens if my connection drops?**
+<details>
+<summary><b>What if my connection drops?</b></summary>
+<br>
 Transfers are built to cope with interruptions, so large files don't have to start over.
+</details>
 
-**Can I send more than one file?**
+<details>
+<summary><b>Can I send more than one file?</b></summary>
+<br>
 Yes. Select several files and the receiver gets all of them with one PIN.
+</details>
 
-**What if someone guesses my PIN?**
+<details>
+<summary><b>What if someone guesses my PIN?</b></summary>
+<br>
 Repeated wrong guesses are blocked, and shares expire quickly. For sensitive content, share the PIN privately.
+</details>
 
 ---
 
-## About This Repository
+## 📂 About This Repository
 
-This repository documents the **design and architecture** of YukPin. The application source code is not included.
+This repository contains the **product overview and high-level architecture** of YukPin. The application source code is not included.
 
-Feedback, ideas and discussion are welcome in [Issues](../../issues) and [Discussions](../../discussions).
+```
+.
+├── README.md
+├── SECURITY.md
+└── docs/
+    ├── yukpin-how-it-works.gif
+    ├── the-problem.png
+    └── the-solution.png
+```
+
+💬 Feedback and ideas are welcome in [Issues](../../issues) and [Discussions](../../discussions).
 
 ---
 
-## License
+## 📄 License
 
 Documentation and images © YukPin. All rights reserved unless stated otherwise.
 
+<br>
+
 <div align="center">
 
-**YukPin** · Share files instantly. No apps. No limits.
+**⚡ YukPin** — Share files instantly. No apps. No limits.
+
+<sub>If you find YukPin useful, consider giving this repo a ⭐</sub>
 
 </div>
