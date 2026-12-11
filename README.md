@@ -18,6 +18,7 @@ Encrypted in your browser · Deleted after download · Free · No sign-up · No 
 <br>
 
 **[🌐 Try YukPin](https://yukpin.kr)** &nbsp;•&nbsp;
+**[✨ Project page](https://hariom-jbnu.github.io/yukpin/)** &nbsp;•&nbsp;
 **[📥 Receive a file](https://yukpin.kr/receive)** &nbsp;•&nbsp;
 **[📖 Guide](https://yukpin.kr/guide)** &nbsp;•&nbsp;
 **[❓ FAQ](https://yukpin.kr/faq)**
@@ -322,6 +323,7 @@ This repository contains the **product overview and high-level architecture** of
 ├── README.md
 ├── SECURITY.md
 └── docs/
+    ├── index.html          # project page (GitHub Pages)
     ├── yukpin-how-it-works.gif
     ├── the-problem.png
     └── the-solution.png

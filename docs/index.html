@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YukPin · Encrypted file sharing that ends with a single PIN</title>
+
+<!-- ============================================================
+     META / SEO / SOCIAL
+     Social preview images use full URLs so link previews work.
+     ============================================================ -->
+<meta name="description" content="YukPin moves a file or a note between any two devices with one 6-character PIN. Encrypted in your browser before upload, deleted after download. Free, no sign-up, no app.">
+<meta name="theme-color" content="#FF9500">
+<link rel="canonical" href="https://hariom-jbnu.github.io/yukpin/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YukPin">
+<meta property="og:title" content="YukPin · Encrypted file sharing that ends with a single PIN">
+<meta property="og:description" content="One 6-character PIN sends a file or a note to any device. Encrypted in your browser, deleted after download. Free, no sign-up, no app.">
+<meta property="og:image" content="https://hariom-jbnu.github.io/yukpin/the-solution.png">
+<meta property="og:url" content="https://hariom-jbnu.github.io/yukpin/">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YukPin · Encrypted file sharing that ends with a single PIN">
+<meta name="twitter:description" content="One 6-character PIN sends a file or a note to any device. Encrypted in your browser, deleted after download.">
+<meta name="twitter:image" content="https://hariom-jbnu.github.io/yukpin/the-solution.png">
+
+<!-- Favicon drawn inline so the page needs no extra files -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF9500'/%3E%3Cpath d='M18 5 8 18h6l-1 9 10-13h-6l1-9z' fill='%231F2A44'/%3E%3C/svg%3E">
+
+<!-- Fonts (optional). Korean text falls back to the system Korean font. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Flip the no-js flag before paint so fade-in never hides content without JS -->
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+
+<style>
+/* ============================================================
+   1. DESIGN TOKENS
+   ============================================================ */
+:root{
+  --white:#FFFFFF;
+  --bg:#F8FAFC;
+  --navy:#1F2A44;
+  --muted:#64748B;
+  --line:#E2E8F0;
+  --accent:#FF9500;
+  --accent-soft:#FFF4E5;
+  --accent-line:#FFE3BF;
+  --radius:16px;
+  --radius-sm:12px;
+  --shadow-sm:0 1px 2px rgba(31,42,68,.06);
+  --shadow-md:0 22px 46px -28px rgba(31,42,68,.45);
+  --wrap:1120px;
+}
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--white);
+  color:var(--navy);
+  font-family:"Pretendard Variable",Pretendard,Inter,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.15;letter-spacing:-.025em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+section{scroll-margin-top:88px}
+:focus-visible{outline:3px solid #FFC46B;outline-offset:3px;border-radius:6px}
+
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+/* Skip link for keyboard users */
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:100;
+  background:var(--navy);color:#fff;padding:12px 18px;border-radius:0 0 12px 0;font-weight:700;
+}
+.skip:focus{left:0}
+
+/* ============================================================
+   3. BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:50px;padding:0 26px;border-radius:999px;
+  font-size:15px;font-weight:700;letter-spacing:-.01em;
+  border:1px solid transparent;white-space:nowrap;
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease;
+}
+.btn-primary{
+  background:var(--accent);color:var(--navy);
+  box-shadow:0 10px 22px -14px rgba(255,149,0,1);
+}
+.btn-primary:hover{background:#FFA51F;transform:translateY(-1px);box-shadow:0 14px 26px -14px rgba(255,149,0,1)}
+.btn-ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn-ghost:hover{border-color:#CBD5E1;transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.btn-sm{height:42px;padding:0 20px;font-size:14.5px}
+
+/* ============================================================
+   4. HEADER (sticky)
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:60;background:#fff;
+  border-bottom:1px solid transparent;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.site-header.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 24px -22px rgba(31,42,68,.9)}
+.header-inner{display:flex;align-items:center;gap:14px;height:72px}
+
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.03em}
+.logo-mark{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:9px;background:var(--accent-soft);
+}
+.logo-mark svg{width:17px;height:17px;color:var(--accent)}
+
+.nav{margin-left:auto;display:flex;align-items:center;gap:30px}
+.nav a{font-size:15px;font-weight:600;color:#475569;transition:color .18s ease}
+.nav a:hover{color:var(--navy)}
+
+.header-cta{margin-left:6px}
+
+.nav-toggle{
+  display:none;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--navy);cursor:pointer;
+}
+.nav-toggle svg{width:20px;height:20px}
+
+/* ============================================================
+   5. HERO
+   ============================================================ */
+.hero{
+  padding:64px 0 0;
+  background:radial-gradient(820px 440px at 50% -170px,#FFF4E5 0%,rgba(255,244,229,0) 72%);
+}
+.hero-inner{max-width:860px;margin:0 auto;text-align:center}
+.hero h1{font-size:clamp(33px,5.4vw,58px);letter-spacing:-.038em}
+.hero h1 .hl{
+  text-decoration:underline;
+  text-decoration-color:var(--accent);
+  text-decoration-thickness:.085em;
+  text-underline-offset:.16em;
+}
+.hero .ko{
+  margin-top:20px;font-size:clamp(15px,1.9vw,18px);font-weight:700;
+  color:#475569;letter-spacing:-.01em;
+}
+.hero .lede{
+  margin:16px auto 0;max-width:600px;
+  font-size:17px;color:var(--muted);
+}
+.hero-actions{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-shot{margin:56px auto 0;max-width:920px}
+
+/* Shared rounded image card */
+.shot{
+  background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:10px;box-shadow:var(--shadow-md);
+}
+.shot img{width:100%;height:auto;border-radius:12px}
+
+/* ============================================================
+   6. TRUST STRIP
+   ============================================================ */
+.trust{margin-top:64px;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
+.trust ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 32px}
+.trust li{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:#334155}
+.trust li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+
+/* ============================================================
+   7. SECTION SHELL
+   ============================================================ */
+.section{padding:96px 0}
+.section.tint{background:var(--bg)}
+.section-head{max-width:720px;margin:0 auto 46px;text-align:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 15px;border-radius:999px;
+  background:var(--accent-soft);color:var(--navy);
+  font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.section-head h2{margin-top:18px;font-size:clamp(26px,3.6vw,40px)}
+.section-head p{margin:14px auto 0;max-width:620px;color:var(--muted);font-size:17px}
+
+/* Big illustrative image inside a card */
+.figure{
+  margin:0 0 44px;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:12px;box-shadow:var(--shadow-sm);
+}
+.figure img{width:100%;height:auto;border-radius:8px}
+
+/* Grids */
+.grid{display:grid;gap:18px}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* ============================================================
+   8. CARDS (problem / solution / feature / security)
+   ============================================================ */
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:24px 22px;box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.card:hover{transform:translateY(-2px);border-color:#CBD5E1;box-shadow:0 14px 28px -24px rgba(31,42,68,.7)}
+.card h3{font-size:17px;letter-spacing:-.015em}
+.card p{margin-top:8px;color:var(--muted);font-size:14.5px;line-height:1.62}
+
+/* Orange number badge, shared by cards and the timeline */
+.num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:50%;
+  background:var(--accent);color:var(--navy);
+  font-size:14px;font-weight:800;line-height:1;
+}
+.card .num + h3{margin-top:16px}
+
+/* Solution cards sit on the soft accent background */
+.card-soft{background:var(--accent-soft);border-color:var(--accent-line)}
+
+/* Icon tile */
+.icon{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:12px;
+  background:var(--accent-soft);color:var(--navy);
+}
+.icon svg{width:21px;height:21px}
+.card .icon + h3{margin-top:16px}
+
+/* ============================================================
+   9. HOW IT WORKS — zigzag timeline
+   ============================================================ */
+.timeline{position:relative;max-width:900px;margin:0 auto;padding:4px 0}
+.timeline::before{
+  content:"";position:absolute;top:0;bottom:0;left:50%;
+  width:2px;background:var(--line);transform:translateX(-50%);
+}
+.step{position:relative;width:50%;padding-right:56px;margin-bottom:20px}
+.step:nth-child(even){margin-left:50%;padding-right:0;padding-left:56px}
+.step .num{
+  position:absolute;top:20px;right:-17px;z-index:1;
+  width:34px;height:34px;font-size:14px;
+  box-shadow:0 0 0 6px #fff;
+}
+.step:nth-child(even) .num{right:auto;left:-17px}
+.step-card{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:18px 20px;box-shadow:var(--shadow-sm);
+}
+.step-card h3{font-size:16px;letter-spacing:-.01em}
+.step-card p{margin-top:6px;color:var(--muted);font-size:14.5px;line-height:1.6}
+
+/* ============================================================
+   10. SECURITY TIP
+   ============================================================ */
+.tip{
+  display:flex;gap:14px;align-items:flex-start;
+  margin-top:24px;padding:20px 22px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);
+  border-left:4px solid var(--accent);border-radius:14px;
+}
+.tip svg{width:20px;height:20px;flex:0 0 auto;margin-top:3px;color:var(--navy)}
+.tip strong{display:block;font-size:15px;margin-bottom:2px}
+.tip p{color:#475569;font-size:14.5px;line-height:1.6}
+
+/* ============================================================
+   11. FAQ (native details/summary)
+   ============================================================ */
+.faq{max-width:820px;margin:0 auto}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);
+  margin-bottom:10px;overflow:hidden;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.faq details[open]{border-color:#CBD5E1;box-shadow:var(--shadow-sm)}
+.faq summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 22px;cursor:pointer;list-style:none;
+  font-size:16px;font-weight:700;letter-spacing:-.01em;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:#0F172A}
+.faq .sign{position:relative;width:14px;height:14px;flex:0 0 auto}
+.faq .sign::before,
+.faq .sign::after{
+  content:"";position:absolute;background:var(--navy);border-radius:2px;
+  transition:transform .22s ease,opacity .22s ease;
+}
+.faq .sign::before{top:6px;left:0;width:14px;height:2px}
+.faq .sign::after{top:0;left:6px;width:2px;height:14px}
+.faq details[open] .sign::after{transform:rotate(90deg);opacity:0}
+.faq-body{padding:0 22px 20px;color:var(--muted);font-size:15px;line-height:1.7}
+
+/* ============================================================
+   12. FINAL CALL TO ACTION
+   ============================================================ */
+.cta{padding:0 0 96px}
+.cta-panel{
+  position:relative;overflow:hidden;
+  background:var(--navy);border-radius:24px;
+  padding:66px 32px;text-align:center;color:#fff;
+}
+.cta-panel::before{
+  content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+  background:rgba(255,149,0,.14);top:-150px;right:-110px;
+}
+.cta-panel::after{
+  content:"";position:absolute;width:240px;height:240px;border-radius:50%;
+  background:rgba(255,255,255,.05);bottom:-130px;left:-90px;
+}
+.cta-panel > *{position:relative;z-index:1}
+.cta-panel h2{font-size:clamp(26px,3.6vw,40px);color:#fff}
+.cta-panel p{margin:14px auto 0;max-width:520px;color:#CBD5E1;font-size:17px}
+.cta-panel .btn{margin-top:30px}
+
+/* ============================================================
+   13. FOOTER
+   ============================================================ */
+.footer{border-top:1px solid var(--line);background:#fff;padding:44px 0}
+.footer-top{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between}
+.footer-tag{margin-top:8px;font-size:14px;color:var(--muted)}
+.footer-links{display:flex;flex-wrap:wrap;gap:12px 26px;font-size:14.5px;font-weight:600;color:#475569}
+.footer-links a{transition:color .18s ease}
+.footer-links a:hover{color:var(--navy)}
+.footer-links .gh{display:inline-flex;align-items:center;gap:7px}
+.footer-links .gh svg{width:16px;height:16px}
+.footer-bottom{
+  margin-top:28px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:13.5px;color:var(--muted);
+}
+
+/* ============================================================
+   14. SCROLL FADE-IN (only when JS is available)
+   ============================================================ */
+html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+html.js .reveal.in{opacity:1;transform:none}
+html.js .grid > .reveal:nth-child(2){transition-delay:.05s}
+html.js .grid > .reveal:nth-child(3){transition-delay:.1s}
+html.js .grid > .reveal:nth-child(4){transition-delay:.15s}
+html.js .grid > .reveal:nth-child(5){transition-delay:.2s}
+html.js .grid > .reveal:nth-child(6){transition-delay:.25s}
+
+/* ============================================================
+   15. RESPONSIVE
+   ============================================================ */
+@media (max-width:980px){
+  .grid-4,.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .section{padding:80px 0}
+}
+
+@media (max-width:880px){
+  /* Nav becomes a drop panel under the sticky header */
+  .nav{
+    position:absolute;top:72px;left:0;right:0;z-index:55;
+    display:none;flex-direction:column;align-items:stretch;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 18px 30px -24px rgba(31,42,68,.8);
+    padding:6px 24px 20px;margin-left:0;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:14px 2px;font-size:16px;border-bottom:1px solid #F1F5F9}
+  .nav a:last-child{border-bottom:0}
+  .header-cta{margin-left:auto}
+  .nav-toggle{display:inline-flex}
+}
+
+@media (max-width:760px){
+  .timeline::before{left:17px;transform:none}
+  .step,.step:nth-child(even){width:100%;margin-left:0;padding:0 0 0 52px}
+  .step .num,.step:nth-child(even) .num{left:0;right:auto;top:16px}
+}
+
+@media (max-width:640px){
+  .grid-4,.grid-3{grid-template-columns:1fr}
+  .section{padding:64px 0}
+  .hero{padding-top:44px}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%}
+  .hero-shot{margin-top:40px}
+  .shot{padding:8px;border-radius:16px}
+  .figure{padding:8px;margin-bottom:32px}
+  .trust{margin-top:44px}
+  .cta{padding-bottom:64px}
+  .cta-panel{padding:48px 22px;border-radius:20px}
+  .footer-top{flex-direction:column;align-items:flex-start}
+}
+
+/* ============================================================
+   16. REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js .reveal{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============================================================
+     SECTION 1 · HEADER
+     ============================================================ -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="YukPin home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M13.5 2 5 14h5.4L9.6 22 19 9.6h-5.6L13.5 2z"/></svg>
+      </span>
+      YukPin
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#security">Security</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <a class="btn btn-primary btn-sm header-cta" href="https://yukpin.kr">Try YukPin</a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================================================
+       SECTION 2 · HERO
+       ============================================================ -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-inner">
+        <h1>Encrypted file sharing that ends with <span class="hl">a single PIN</span>.</h1>
+        <p class="ko" lang="ko">PIN 하나로 끝나는 암호화 파일 전송</p>
+        <p class="lede">
+          No account, no app, nothing to install. Pick a file or write a note, and YukPin locks it
+          in your browser before it goes anywhere. Share six characters with the person who needs
+          it, and the share deletes itself once it has been picked up.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://yukpin.kr">Send a file</a>
+          <a class="btn btn-ghost" href="https://yukpin.kr/receive">Receive a file</a>
+        </div>
+      </div>
+
+      <div class="hero-shot reveal">
+        <div class="shot">
+          <img src="yukpin-how-it-works.gif"
+               alt="Animation of the whole trip: a file is encrypted in the sender's browser, uploaded, shared as a 6-character PIN, then downloaded and decrypted on the receiver's device."
+               width="860" height="480">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3 · TRUST STRIP
+       ============================================================ -->
+  <div class="trust">
+    <div class="wrap">
+      <ul>
+        <li>Encrypted in your browser</li>
+        <li>Deleted after download</li>
+        <li>Free</li>
+        <li>No sign-up</li>
+        <li>No app</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SECTION 4 · THE PROBLEM
+       ============================================================ -->
+  <section class="section tint" id="problem">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The problem</span>
+        <h2>One file. One person. Why does it take so long?</h2>
+        <p>
+          Sending a single file to a single person, or just getting it onto your own laptop,
+          still costs too many steps and leaves too much behind.
+        </p>
+      </div>
+
+      <figure class="figure reveal">
+        <img src="the-problem.png"
+             alt="Six everyday file-sharing problems illustrated: too many steps to send one file, not knowing who can access it, files left behind in the cloud, sharing links that expose files, another login just to send a PDF, and no cable to move files between devices."
+             loading="lazy" decoding="async">
+      </figure>
+
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <span class="num">1</span>
+          <h3>Too many steps</h3>
+          <p>Find the contact, pick an app, attach, send, then wait for the other side to open it.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">2</span>
+          <h3>Who can access your file?</h3>
+          <p>One wrong tap and the file lands with the wrong person.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">3</span>
+          <h3>Files left behind</h3>
+          <p>Shared files sit in the cloud long after anyone needs them.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">4</span>
+          <h3>Links can leak</h3>
+          <p>“Anyone with the link” also means anyone who finds the link.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">5</span>
+          <h3>Another login</h3>
+          <p>Signing in to email or cloud storage on a shared PC just to grab one PDF.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">6</span>
+          <h3>No cable</h3>
+          <p>Moving something from phone to laptop shouldn’t need a cable.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 5 · THE SOLUTION
+       ============================================================ -->
+  <section class="section" id="solution">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How YukPin solves it</span>
+        <h2>Same needs. A simpler way.</h2>
+        <p>
+          Every one of those problems has the same answer: six characters, one browser tab,
+          and a share that cleans up after itself.
+        </p>
+      </div>
+
+      <figure class="figure reveal">
+        <img src="the-solution.png"
+             alt="Six illustrated ways YukPin solves file sharing: one tap to send, sharing instantly with a PIN, moving notes between phone and desktop, printing without signing in, no extra login for the receiver, and sharing between devices without a cable."
+             loading="lazy" decoding="async">
+      </figure>
+
+      <div class="grid grid-3">
+        <article class="card card-soft reveal">
+          <span class="num">1</span>
+          <h3>One tap. Done.</h3>
+          <p>Forward a document to the YukPin bot and get a PIN back in the chat.</p>
+        </article>
+        <article class="card card-soft reveal">
+          <span class="num">2</span>
+          <h3>Share instantly</h3>
+          <p>Hand over Wi-Fi details or a meeting link with six characters.</p>
+        </article>
+        <article class="card card-soft reveal">
+          <span class="num">3</span>
+          <h3>Copy here, use there</h3>
+          <p>Move notes, snippets and URLs between your phone and your desktop.</p>
+        </article>
+        <article class="card card-soft reveal">
+          <span class="num">4</span>
+          <h3>Print without the hassle</h3>
+          <p>Send a file to the printing PC without signing in to email.</p>
+        </article>
+        <article class="card card-soft reveal">
+          <span class="num">5</span>
+          <h3>No extra login</h3>
+          <p>The person receiving your file doesn’t have to create another account.</p>
+        </article>
+        <article class="card card-soft reveal">
+          <span class="num">6</span>
+          <h3>No cable? No problem.</h3>
+          <p>Any two devices with a browser can swap files with each other.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 6 · FEATURES
+       ============================================================ -->
+  <section class="section tint" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Features</span>
+        <h2>Everything you need, nothing to install.</h2>
+        <p>The small choices that turn a chore into a two-second habit.</p>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="card reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></svg>
+          </span>
+          <h3>PIN, link or QR</h3>
+          <p>Six letters and numbers, a link, or a QR code. Upper or lower case both work.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+          </span>
+          <h3>Files and notes</h3>
+          <p>One file, several at once, or just a line of text for a password or a Wi-Fi name.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="3.2"/><path d="M10.4 12.6 20 3"/><path d="M17 6l2 2M14.6 8.4l2 2"/></svg>
+          </span>
+          <h3>Optional password</h3>
+          <p>Add a password on top of the PIN when the content deserves a second lock.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.4l3.2 2"/></svg>
+          </span>
+          <h3>Expiry you choose</h3>
+          <p>5 minutes, 15 minutes, 1 hour, 6 hours or 24 hours. The default is 15 minutes.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+          </span>
+          <h3>Download limit</h3>
+          <p>Allow 1, 2, 5 or 10 downloads. The default is 1, so it’s gone the moment it arrives.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg>
+          </span>
+          <h3>Up to 100 MB</h3>
+          <p>Large files arrive reliably, even on a connection that keeps dropping.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <h3>Abuse protection</h3>
+          <p>Built-in checks stop bots and repeated guessing at a PIN.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+          </span>
+          <h3>Korean and English</h3>
+          <p>Any modern browser on a PC, iPhone or Android phone, in either language.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 7 · HOW IT WORKS (8 steps)
+       ============================================================ -->
+  <section class="section" id="how-it-works">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>Eight steps from your device to theirs.</h2>
+        <p>Most of them happen by themselves. Here is the whole trip.</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="step reveal">
+          <span class="num" aria-hidden="true">1</span>
+          <div class="step-card">
+            <h3>Pick</h3>
+            <p>Choose one or more files, or write a note instead.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="num" aria-hidden="true">2</span>
+          <div class="step-card">
+            <h3>Choose</h3>
+            <p>Set how long the share should live and how many downloads it allows.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="num" aria-hidden="true">3</span>
+          <div class="step-card">
+            <h3>Lock</h3>
+            <p>Your browser encrypts everything on your own device.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="num" aria-hidden="true">4</span>
+          <div class="step-card">
+            <h3>Upload</h3>
+            <p>Only the locked, unreadable version is sent on.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="num" aria-hidden="true">5</span>
+          <div class="step-card">
+            <h3>Share</h3>
+            <p>Pass on the PIN, the link or the QR code.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="num" aria-hidden="true">6</span>
+          <div class="step-card">
+            <h3>Enter the PIN</h3>
+            <p>The receiver opens YukPin on their own device and types it in.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="num" aria-hidden="true">7</span>
+          <div class="step-card">
+            <h3>Unlock</h3>
+            <p>Their browser decrypts the files and saves them.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="num" aria-hidden="true">8</span>
+          <div class="step-card">
+            <h3>Gone</h3>
+            <p>The share is deleted when it reaches its download or time limit.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 8 · SECURITY
+       ============================================================ -->
+  <section class="section tint" id="security">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Security</span>
+        <h2>We can’t see what you share.</h2>
+        <p>
+          Encryption happens on your device, before anything is uploaded.
+          Everything else is about keeping it that way.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          </span>
+          <h3>Encrypted before upload</h3>
+          <p>Files never leave your device unencrypted.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M3 3l18 18"/></svg>
+          </span>
+          <h3>Zero-knowledge server</h3>
+          <p>The server never receives your key or a readable copy of your file.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <h3>Proven methods</h3>
+          <p>Standard, well-reviewed encryption built into modern browsers.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg>
+          </span>
+          <h3>Tamper detection</h3>
+          <p>If the data is changed or damaged, it simply won’t decrypt.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10.5 11v5M13.5 11v5"/></svg>
+          </span>
+          <h3>Deleted by default</h3>
+          <p>One download or 15 minutes, then it’s gone.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg>
+          </span>
+          <h3>Abuse protection</h3>
+          <p>Requests are checked for bots, and repeated wrong PINs are blocked.</p>
+        </article>
+      </div>
+
+      <div class="tip reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18h6"/><path d="M10 21h4"/>
+          <path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.3 2.2h4.6c.2-.9.7-1.7 1.3-2.2A6 6 0 0 0 12 3z"/>
+        </svg>
+        <div>
+          <strong>A small habit worth keeping</strong>
+          <p>For sensitive content, add a password, keep the download limit at 1, and send the PIN over a private channel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 9 · FAQ
+       ============================================================ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions people ask first.</h2>
+      </div>
+
+      <div class="faq reveal">
+        <details>
+          <summary>Is YukPin free? Do I need an account?<span class="sign" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>It’s free, and there’s no account. No sign-up, nothing to install.</p></div>
+        </details>
+
+        <details>
+          <summary>Can YukPin see my files?<span class="sign" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>No. Files are locked in your browser before they are uploaded, so only encrypted data is ever stored.</p></div>
+        </details>
+
+        <details>
+          <summary>How long does a share last?<span class="sign" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>You choose: 5 minutes, 15 minutes, 1 hour, 6 hours or 24 hours. A share also disappears the moment it reaches its download limit, which is 1 by default.</p></div>
+        </details>
+
+        <details>
+          <summary>How big can a file be?<span class="sign" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Up to 100 MB per share. Pick several files and they travel together as one share.</p></div>
+        </details>
+
+        <details>
+          <summary>Can I use it on a shared or public PC?<span class="sign" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Yes, and that’s one of the best reasons to. Pick up a file on a printing or library PC without signing in to anything.</p></div>
+        </details>
+
+        <details>
+          <summary>Is the PIN case-sensitive?<span class="sign" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>No. It’s six letters and numbers, and upper or lower case both work.</p></div>
+        </details>
+
+        <details>
+          <summary>What if someone guesses my PIN?<span class="sign" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Repeated wrong guesses are blocked and shares are short-lived. For anything sensitive, add a password and send the PIN privately.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 10 · FINAL CALL TO ACTION
+       ============================================================ -->
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-panel reveal">
+        <h2>Try YukPin now</h2>
+        <p>No account, no install. Pick a file, get a PIN, and it’s already there.</p>
+        <a class="btn btn-primary" href="https://yukpin.kr">Try YukPin</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================
+     SECTION 11 · FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="https://yukpin.kr" aria-label="YukPin">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M13.5 2 5 14h5.4L9.6 22 19 9.6h-5.6L13.5 2z"/></svg>
+          </span>
+          YukPin
+        </a>
+        <p class="footer-tag">Encrypted in your browser · Deleted after download</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://yukpin.kr">yukpin.kr</a>
+        <a href="https://yukpin.kr/contact">Contact</a>
+        <a href="https://yukpin.kr/privacy">Privacy</a>
+        <a href="https://yukpin.kr/terms">Terms</a>
+        <a class="gh" href="https://github.com/hariom-jbnu/yukpin">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+
+    <p class="footer-bottom">© YukPin</p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     SCRIPTS · sticky header, mobile menu, scroll fade-in
+     ============================================================ -->
+<script>
+(function () {
+  /* Sticky header: add a border + shadow once the page scrolls */
+  var header = document.querySelector('.site-header');
+  function onScroll() {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* Mobile menu */
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (toggle && nav) {
+    function closeMenu() {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) closeMenu();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+  }
+
+  /* Subtle fade-in on scroll, skipped when the visitor prefers less motion */
+  var items = document.querySelectorAll('.reveal');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduced || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { observer.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
